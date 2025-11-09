@@ -1,0 +1,8 @@
+{
+	"name": "hudtimer",
+	"author": "Halatnikov",
+	"description": "Restores and adds customization to the in-game race timer",
+	"info_url": "google.com",
+	"version": "0.0",
+	"game_version": "2.4"
+}
