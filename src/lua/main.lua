@@ -135,6 +135,10 @@ the game still assigns a displayplayer, doesn't look like there's an easy way
 mapreset timer isn't exposed to lua, so is getting the music playing
 maybe it's possible to detect a current fade or stuff from player.karthud
 
+- offset weirdness
+looks odd when changing x offset in 3p+ due to trying to detect alignment
+y offset (top screens specifically) behaves strangely when 4-5 in 3p+ splitscreen, and when 0-1 in 2p (3p+ too when hybrid)
+
 - customhud library quirks
 small fonts getting 1 added on x, due to negative kerning
 recolors only green colored images, while TC_RAINBOW tints every color
@@ -144,13 +148,14 @@ recolors only green colored images, while TC_RAINBOW tints every color
 --[[ todo assorted sort of stream of consciousness
 
 incredibly niche unaccounted situations: 
+- local splitscreen while joining a server (should work but basically untested)
 - level with no titlecard (mapheaderinfo[gamemap].lvlttl)
-- local splitscreen while joining a server (should work but zero guarantee)
 - others spectating p1 in local splitscreen
-- hybrid 2p splitscreen in a sealed star
+- hybrid 2p splitscreen in a sealed star (the progress bar is exactly in the middle, dummy)
 
-y offset (top screens specifically) behaves strangely when 4-5 in 4p splitscreen, and when 0-1 in 2p (4p too when hybrid)
 mid-round joining doesn't do slidein properly, even though i tried to prevent that, there's a chance hudclock gets netsynced
+timer disappears when spectating alone
+auto save timer doesn't tick when paused (put it in a hud hook)
 
 maybe p3 in 3p should use same offsets as p1
 
@@ -159,7 +164,7 @@ maybe a "fake" anchor setting for the sole purpose if someone has timer on the l
 let users apply alignleft and alignbottom?
 
 lap times
-for sprint maps (and duels) do between checkpoints? just without diffs (check for SectionRace in map header)
+for sprint maps (and duels) do between checkpoints? just without diffs (check for LF_SECTIONRACE in level flags)
 an option to track checkpoints in general? (maybe mark them with ping font or list along with laps just without a number)
 MMAPITEM or K_SPTEXP for a checkpoint icon (check all skincolors that map to V_GREENMAP)
 maybe time attack support for lap list specifically (...i forgot, can you do time attack with lua mods??)
@@ -318,6 +323,7 @@ local function time_tostring(arg, format)
 	end
 end
 
+-- i learned a new word today
 local function place_ordinal(arg)
 	if arg == 1 then
 		return "st"
