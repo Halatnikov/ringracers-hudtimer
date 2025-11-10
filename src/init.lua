@@ -23,8 +23,8 @@ hudtimer._FILEVERSION = 1
 hudtimer.constants = {}
 hudtimer.config = {}
 hudtimer.preset = {}
-hudtimer.conditions = {allow = {}, block = {}, modify = {}}
--- use hudtimer.addcondition()
+hudtimer.conditions = {allow = {}, block = {}, modify = {}} -- use hudtimer.addcondition()
+hudtimer.debug = {}
 
 dofile("main.lua")
 dofile("io.lua")

@@ -6,17 +6,20 @@ local FRACUNIT = FRACUNIT -- i thought it'd be funny
 local function min(...)
 	local lowest
 	for k, v in ipairs({...}) do
-		if not lowest or v < lowest then
-			lowest = v
-		end
+		if not lowest or v < lowest then lowest = v end
 	end
 	return lowest
 end
 
 local function between(a, arg, b) return arg >= a and arg <= b end
 local function clamp(a, arg, b) return max(a, min(b, arg)) end
+local function wrap(min, arg, max) return arg > max and min or arg < min and max or arg end
 local function remap(arg, a_min, a_max, b_min, b_max)
 	return (arg - a_min) * (b_max - b_min) / (a_max - a_min) + b_min
+end
+
+local function findk(arg, result)
+	for k,v in pairs(arg) do if v == result then return k end end
 end
 
 -- reverse iterate a table
@@ -86,7 +89,7 @@ thinkframes don't work when the server is paused lol
 hud code is tied to framerate but isn't interpolated
 
 displayplayers is 0-indexed
-consoleplayer isn't there in replays
+consoleplayer isn't there in replays (debatable???)
 
 ...why does Cv_OnOff not work
 and V_VFLIP too
@@ -103,6 +106,8 @@ no clue how to detect local players other than p1 being consoleplayer
 what's up with player.splitscreenindex
 
 something funny happens when you use setviews, as the spectator hud is showing but technically there's no displayplayer attached (well it seems to be consoleplayer but not ingame)
+
+paused doesn't trigger when using pause menu in singleplayer
 
 ]]
 
@@ -187,8 +192,6 @@ separate presets for record attack and splitscreen??
 "allowed" applying only to the timer itself?? sounds like a can of worms
 what if modifiers were allowed to control a plethora of things like a second config? sounds painful to maintain version compatibility though
 
-some kind of half-size patch on-screen debug drawer thingamajig (strings and rectangles)
-hudtimer_debug command (args: turn everything off (default), draw variables (global and per player), draw modifiers, draw solid color bg)
 what's even considered a "normal" value in lua_profile 1
 
 i may have gotten tunnel vision and missed some very obvious features
@@ -266,7 +269,7 @@ local preset = {
 }
 
 -------------------------------- initialization
-local conditions = hudtimer.conditions
+local conditions, active = hudtimer.conditions, {}
 local countdowntime = 0 -- timestamp at which point 3, 2, 1, GO appears
 local gametime, positiontime, hudclock = 0, 0, 0 -- tickers
 local current = 0 -- the time value being tracked
@@ -328,6 +331,7 @@ local function place_ordinal(arg)
 end
 
 local function check_conditions(player)
+	active = {block = {}, allow = {}, modify = {}}
 	local allowed, modifiers = true, {}
 	local arg = {
 		screenw = screenw, screenh = screenh,
@@ -336,14 +340,15 @@ local function check_conditions(player)
 	}
 	
 	for name, func in pairs(conditions.block) do -- blocks go first, so that allows can override it later
-		if func(arg) then allowed = false end
+		if func(arg) then allowed = false; table.insert(active.block, name) end
 	end
 	for name, func in pairs(conditions.allow) do
-		if func(arg) then allowed = true end
+		if func(arg) then allowed = true; table.insert(active.allow, name) end
 	end
 	for name, func in pairs(conditions.modify) do
 		local result = func(arg)
 		if not (type(result) == "table") then continue end
+		table.insert(active.modify, name)
 		
 		-- handle if a table contatins tables
 		if type(result[1]) == "table" then
@@ -367,7 +372,6 @@ local function apply_modifiers(v, x, y, opacity, modifiers)
 		local x1, y1, x2, y2 = rect[1], rect[2], rect[3], rect[4]
 		local side = (rect[5] and type(rect[5]) == "string") and rect[5] or nil
 		local opacity2 = (rect[5] and type(rect[5]) == "number") and rect[5] or nil
-		--v.clearClipRect(); v.drawFill(x1, y1, x2 - x1, y2 - y1, TOPLEFT|V_SPLITSCREEN|V_50TRANS|(i%2 == 1 and 99 or 35))
 		
 		if between(x1, x, x2) and between(y1, y, y2) then -- point in rectangle check
 			if not opacity2 then
@@ -412,7 +416,7 @@ end
 
 -------------------------------- the thing that it is
 local function MapLoad(mapnum)
-	countdowntime = starttime - 3*TICRATE
+	countdowntime = max(0, starttime - 3*TICRATE)
 	hudclock, timeprevframe = 0, 0
 	haslaps = gametyperules & GTR_CIRCUIT and numlaps > 1
 	
@@ -482,6 +486,114 @@ local reducevfx = false
 local mode, format, laptime, laptime_list = 0, 0, 0, 0
 local opacity, opacitybit = 0, 0
 
+-------------------------------- giant fuck all debug overlay
+local debug = {print = false, green = false, modifiers = false}
+local maxw, curscreen, pressedtime = 0, 1, 0
+local function debugger(v, t)
+	if debug.modifiers then
+		-- draw origin
+		local x, y, flags = t.x, t.y, TOPLEFT|V_SPLITSCREEN|V_40TRANS|255
+		v.drawFill(x, y-4, 1, 4, flags); v.drawFill(x, y+1, 1, 4, flags)
+		v.drawFill(x-4, y, 4, 1, flags); v.drawFill(x+1, y, 4, 1, flags)
+		v.drawFill(x, y, 1, 1, TOPLEFT|V_SPLITSCREEN|35) -- dot
+		
+		for i, rect in ipairs(t.modifiers) do
+			local x1, y1, x2, y2 = rect[1], rect[2], rect[3], rect[4]
+			v.drawFill(x1, y1, x2 - x1, y2 - y1, TOPLEFT|V_SPLITSCREEN|V_70TRANS|(i%2 == 1 and 34 or 133))
+		end
+	end
+	if debug.print then
+		-- cycle between screennums (sadly, p1 needs to be in-game)
+		curscreen = min($, splitscreen)
+		local available = validplayer(consoleplayer) and displayplayers[0] == consoleplayer
+		local pressed = consoleplayer and (consoleplayer.cmd.buttons & BT_LUAA) or false
+		pressedtime = pressed and $ + 1 or 0
+		if pressedtime == 1 then curscreen = wrap(1, $ + 1, splitscreen) end
+		if not (screennum == curscreen) then return end
+		
+		local sx, sy = v.dupx(), v.dupy()
+		local flags = TOPLEFT|V_SMALLSCALEPATCH
+		local x, y = 16, 40-8
+		
+		local function rect()
+			if v.width() >= 800 then return end -- teehee (i can't do math for shit)
+			local pad = 2
+			v.drawFill(x/sx-pad, y/sy, maxw/sx+pad*2, 8/sy, flags|V_40TRANS|grey)
+		end
+		local function space() y = y + 8; rect() end
+		local function add(...)
+			y = y + 8
+			local text = string.format(...)
+			maxw = max($, v.stringWidth(text, flags, "thin"))
+			rect()
+			v.drawString(x, y, text, flags, "thin")
+		end
+		local function bool(var, arg) return var and "\131"..arg.."\128" or "\134"..arg.."\128" end
+		
+		rect()
+		add("HUDTIMER v%d.%d", hudtimer._VERSION[1], hudtimer._VERSION[2])
+		add("screen: %dx%d  splitscreen: %d  screennum: %d  %s", screenw, screenh, splitscreen, screennum, available and v.parseText(pressed and "<lua1_pressed>" or "<lua1>") or "")
+		space()
+		add("CONDITIONS")
+		for mode, v in pairs(active) do
+			for k,v in ipairs(active[mode]) do
+				add("    %s: %s", string.upper(mode), v)
+			end
+		end
+		add("MODIFIERS  size: %d", #t.modifiers)
+		for i, v in ipairs(t.modifiers) do
+			local x1, y1, x2, y2 = v[1], v[2], v[3], v[4]
+			add("    %dx%d  (at  %d, %d)", x2 - x1, y2 - y1, x1, y1)
+		end
+		space()
+		add("x: %d  y: %d  opacity: %d", screenw-preset.offsetx, preset.offsety, preset.opacity)
+		add("OVERRIDES")
+		add("    x: %d  y: %d  opacity: %d", t.x, t.y, 10-opacity)
+		add("    mode: %s  format: %s  laptime: %s  laptime_list: %d", findk(MODES, mode), findk(FORMATS, format), findk(LAPTIMES, laptime), laptime_list)
+		add("laptimeoffset: %d", t.laptimeoffset)
+		space()
+		add("%s  %s", bool(consoleplayer, "consoleplayer"), bool(netgame, "netgame"))
+		add("%s  %s", bool(haslaps, "haslaps"), bool(reducevfx, "reducevfx"))
+		space()
+		add("leveltime: %d", leveltime)
+		add("%s  %s  %s", bool(leveltime > introtime, "introtime: "..introtime), bool(leveltime > countdowntime, "countdowntime: "..countdowntime), bool(leveltime > starttime, "starttime: "..starttime))
+		add("positiontime: %d  gametime: %d  current: %s", max(0, positiontime), max(0, gametime), current == gametime and "gametime" or (current == positiontime and "positiontime" or current))
+		space()
+		add("hudclock: %d  timediff: %d  accumulated: %d  dt: %d  skipped: %d", hudclock, t.timediff, t.accumulated, t.dt, leveltime-hudclock)
+		local function player()
+			if not t.player.hudtimer then return end
+			space()
+			add("PLAYER %s", t.player.name)
+			add("splitscreenindex: %d", t.player.splitscreenindex)
+			space()
+			add("slidetimer: %d", t.player.hudtimer.slidetimer)
+			if not haslaps then return end
+			local laps = t.player.hudtimer
+			local lap, state, timer = laps[#laps], "none", 0
+			if lap then
+				if laptime == LAPTIMES.show_below then
+					if gametime < lap.when + LAPTIME_INTRO then state = "intro" else state = "idle" end
+					if gametime > lap.when + LAPTIME_OUTRO then state = "outro" end
+					if gametime > lap.when + LAPTIME_DURATION then state = "ended" end
+					timer = max(0, (lap.when + LAPTIME_DURATION) - gametime)
+				else
+					if gametime < lap.when + LAPTIME_FLASH then state = "flash" else state = "idle" end
+					timer = max(0, (lap.when + LAPTIME_FLASH) - gametime)
+				end
+			end
+			space()
+			add("LAPS  size: %d  tracked lap: %d  anim state: %s  %d", #laps, laps.lap, state, timer)
+			for k, lap in ipairs(laps) do
+				add("    #%d  time: %s  diff: %d  when: %s", lap.i, time_tostring(lap.time), lap.diff, time_tostring(lap.when))
+			end
+		end
+		player()
+		space()
+		
+	end
+end
+
+-------------------------------- scoreboard
 local function scoreboard(v, player, cam)
 	drawString(v, 160, 8, time_tostring(current), FONT.console, nil, "center")
 	
@@ -865,7 +977,7 @@ local function draw(v, player, cam)
 		opacitybit = opacity<<V_ALPHASHIFT
 	end
 	
-	--v.drawFill(0, 0, 320, 200, 99) -- what if it was green
+	if debug.green and screennum == 1 then v.drawFill(0, 0, 320, 200, 99) end -- what if it was green
 	
 	-- do the mario
 	if splitscreen == 1 then
@@ -963,8 +1075,16 @@ local function draw(v, player, cam)
 	local dt = v.getDeltaTime()
 	local timediff = leveltime - timeprevframe
 	local accumulated = max(1, dt < FRACUNIT and (FixedMul(timediff*FRACUNIT, dt) + FRACUNIT/2)/FRACUNIT or 1)
+	local paused = paused or ((not netgame and not replayplayback) and menuactive)
 	if not paused and screennum == 1 then hudclock = $ + accumulated end
 	timeprevframe = leveltime
+	
+	debugger(v, {
+		player = player,
+		modifiers = modifiers,
+		x = x, y = y, laptimeoffset = laptimeoffset,
+		dt = dt, timediff = timediff, accumulated = accumulated,
+	})
 end
 
 ---------------------------------------------------------------- off we go
@@ -981,3 +1101,4 @@ hudtimer.constants = {
 	LAPTIMES = LAPTIMES,
 	SPLITSCREEN = SPLITSCREEN,
 }
+hudtimer.debug = debug

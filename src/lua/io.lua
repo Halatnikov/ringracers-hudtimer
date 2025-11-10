@@ -62,7 +62,7 @@ end
 ---------------------------------------------------------------- the
 
 -------------------------------- initialization
-local config, preset, constants = hudtimer.config, hudtimer.preset, hudtimer.constants
+local config, preset, constants, debug = hudtimer.config, hudtimer.preset, hudtimer.constants, hudtimer.debug
 local cvars = {}
 
 local wallclock = 0
@@ -201,6 +201,26 @@ local function add_cvar(t)
 	cvars[new.name] = CV_RegisterVar(new)
 end
 
+-------------------------------- debug command
+local function debugger(player, arg)
+	arg = string.lower(tostring($))
+	if arg == "0" or arg == "false" then arg = "off" end -- convenience
+	
+	if arg == "off" then
+		for k,v in pairs(debug) do debug[k] = false end
+		log("hudtimer_debug: DISABLED")
+	elseif not (debug[arg] == nil) then
+		debug[arg] = not $
+		log(string.format("hudtimer_debug: %s %s", string.upper(arg), debug[arg] and "ENABLED" or "DISABLED"))
+	else
+		log("hudtimer_debug accepts following arguments:")
+		print("    off - disable everything")
+		print("    print - toggle displaying relevant info on screen")
+		print("    green - toggle solid color background")
+		print("    modifiers - toggle drawing modifier areas")
+	end
+end
+
 ---------------------------------------------------------------- configuration
 
 -------------------------------- preset cvars
@@ -296,6 +316,8 @@ add_cvar({
 -- these two allow a parameter for a preset other than hudtimer_preset
 COM_AddCommand("hudtimer_preset_save", save_preset, COM_LOCAL)
 COM_AddCommand("hudtimer_preset_load", load_preset, COM_LOCAL)
+
+COM_AddCommand("hudtimer_debug", debugger, COM_LOCAL)
 
 ---------------------------------------------------------------- who the fuck put michael jackson in the fridge
 addHook("ThinkFrame", ThinkFrame)

@@ -41,6 +41,7 @@ it's recommended to leverage that the functions are called with a table paramete
 
 timer's origin is the top-right spot on its text
 for splitscreen coordinates, everything gets treated as if it's player 1
+use "hudtimer_debug modifiers" command to assist with modifier areas
 
 ]]
 function hudtimer.addcondition(mode, name, func)
@@ -92,7 +93,7 @@ end)
 hudtimer.addcondition("modify", "4p teams", function(t)
 	if not (t.splitscreen > 2 and teamplay and not t.player.exiting) then return end
 	local screenw, screenh, w = t.screennum % 2 == 1 and t.screenw/2 or 0, t.screenh/2, 80/2
-	return t.screennum < 3 and {screenw-w, 2, screenw+w, 25, "bottom"} or {screenw-w, screenh-(30+8), screenw+w, screenh-12, "top"}
+	return t.screennum < 3 and {screenw-w, 2, screenw+w, 25, "bottom"} or {screenw-w, screenh-(30+8), screenw+w, screenh-10, "top"}
 end)
 
 hudtimer.addcondition("modify", "4p hybrid preset", function(t)
