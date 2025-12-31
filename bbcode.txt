@@ -1,0 +1,346 @@
+[CENTER][SIZE=2]It's like it never left[/SIZE][/CENTER]
+[TABLE]
+[TR]
+[TD][CENTER][ATTACH type="full" alt="Default appearance"]177970[/ATTACH][/CENTER][/TD]
+
+[TD][CENTER][ATTACH type="full" alt="Mode: 'small', Lap time: 'show_below'"]177971[/ATTACH][/CENTER][/TD]
+[/TR]
+[TR]
+[TD][CENTER][ATTACH type="full" alt="Splitscreen mode: 'hybrid', Lap time: 'list_vs'"]177972[/ATTACH][/CENTER][/TD]
+
+[TD][CENTER][ATTACH type="full" alt="It's on the scoreboard too!"]177973[/ATTACH][/CENTER][/TD]
+[/TR]
+[/TABLE]
+
+[B]Restores in-game race timer and adds new features to it with the aim of being highly customizable[/B]
+
+[URL='https://github.com/Halatnikov/ringracers-hudtimer']Github repo[/URL] [SIZE=3](contributions welcome)[/SIZE]
+
+[SPOILER=Options]
+This add-on stores settings client-side, so they'll persist on any server you join, meaning even if you don't plan on using it, you can just turn it off
+
+[I]You can mix and match most of these, try it out![/I]
+
+[TABLE]
+[TR]
+[TH]Name[/TH]
+[TH]Default[/TH]
+[TH]Description[/TH]
+[/TR]
+[TR]
+[TD][ICODE]hudtimer[/ICODE][/TD]
+[TD][ICODE]on[/ICODE][/TD]
+[TD]Toggles the entirety of the add-on
+[TABLE]
+[TR]
+[TD][B][U]Accepts:[/U][/B] [ICODE]on[/ICODE] / [ICODE]off[/ICODE][/TD]
+[/TR]
+[/TABLE]
+
+[/TD]
+[/TR]
+[TR]
+[TD][ICODE]hudtimer_mode[/ICODE][/TD]
+[TD][ICODE]default[/ICODE][/TD]
+[TD]Appearance of the timer
+
+[TABLE]
+[TR]
+[TH]Possible values[/TH]
+[/TR]
+[/TABLE]
+[TABLE]
+[TR]
+[TD][CENTER][ICODE]default[/ICODE]
+[ATTACH type="full" alt="default"]177975[/ATTACH][/CENTER][/TD]
+
+[TD][CENTER][ICODE]small[/ICODE]
+[ATTACH type="full" alt="small"]177977[/ATTACH][/CENTER][/TD]
+[/TR]
+[TR]
+[TD][CENTER][ICODE]smaller[/ICODE]
+[ATTACH type="full" alt="smaller"]177978[/ATTACH][/CENTER][/TD]
+
+[TD][CENTER][ICODE]minimal[/ICODE]
+[ATTACH type="full" alt="minimal"]177976[/ATTACH][/CENTER][/TD]
+[/TR]
+[/TABLE]
+[TABLE]
+[TR]
+[TD][CENTER][ICODE]off[/ICODE]
+(Display other dingalings, but not the timer)[/CENTER][/TD]
+[/TR]
+[/TABLE]
+
+[/TD]
+[/TR]
+[TR]
+[TD][ICODE]hudtimer_format[/ICODE][/TD]
+[TD][ICODE]default[/ICODE][/TD]
+[TD]How time is formatted
+
+[TABLE]
+[TR]
+[TH]Possible values[/TH]
+[/TR]
+[/TABLE]
+[TABLE]
+[TR]
+[TD][CENTER][ICODE]default[/ICODE]
+[ATTACH type="full" alt="default"]177979[/ATTACH][/CENTER][/TD]
+
+[TD][CENTER][ICODE]minutes[/ICODE]
+[ATTACH type="full" alt="minutes"]177980[/ATTACH][/CENTER][/TD]
+[/TR]
+[TR]
+[TD][CENTER][ICODE]seconds_ms[/ICODE]
+[ATTACH type="full" alt="seconds_ms"]177982[/ATTACH][/CENTER][/TD]
+
+[TD][CENTER][ICODE]seconds[/ICODE]
+[ATTACH type="full" alt="seconds"]177981[/ATTACH][/CENTER][/TD]
+[/TR]
+[TR]
+[TD][CENTER][ICODE]tics[/ICODE]
+[SIZE=2](for those who set their speedometer to fracunits)[/SIZE]
+[ATTACH type="full" alt="tics"]177983[/ATTACH][/CENTER][/TD]
+
+[TD][/TD]
+[/TR]
+[/TABLE]
+
+[/TD]
+[/TR]
+[TR]
+[TD][ICODE]hudtimer_laptime[/ICODE][/TD]
+[TD][ICODE]show_below[/ICODE][/TD]
+[TD]How to show your lap time
+
+[TABLE]
+[TR]
+[TH]Possible values[/TH]
+[/TR]
+[/TABLE]
+[TABLE]
+[TR]
+[TD][CENTER][ICODE]vanilla[/ICODE]
+(flash your lap time on top of the timer briefly)[/CENTER][/TD]
+
+[TD][CENTER][ICODE]show_below[/ICODE]
+(flash your lap time beside the timer)
+[ATTACH type="full" alt="'show_below' with mode set to 'small'"]177988[/ATTACH][/CENTER][/TD]
+[/TR]
+[TR]
+[TD][CENTER][ICODE]list_last[/ICODE]
+(list your previous lap times beside the timer)
+[ATTACH type="full" alt="'list_last' with mode set to 'default'"]177986[/ATTACH][/CENTER][/TD]
+
+[TD][CENTER][ICODE]list_vs[/ICODE]
+(list how your lap time compares to other players)
+[ATTACH type="full" alt="'list_vs' with mode set to 'smaller'"]177987[/ATTACH][/CENTER][/TD]
+[/TR]
+[/TABLE]
+[TABLE]
+[TR]
+[TD][CENTER][ICODE]off[/ICODE][/CENTER][/TD]
+[/TR]
+[/TABLE]
+
+[QUOTE]
+If set to [ICODE]show_below[/ICODE], [ICODE]list_last[/ICODE] or [ICODE]list_vs[/ICODE], it'll show you your best lap time on race finish
+[/QUOTE]
+[CENTER][ATTACH type="full" alt="Best lap time with 'show_below'"]177989[/ATTACH]
+
+[/CENTER][/TD]
+[/TR]
+[TR]
+[TD][ICODE]hudtimer_laptime_list[/ICODE][/TD]
+[TD][ICODE]3[/ICODE][/TD]
+[TD]If [ICODE]hudtimer_laptime[/ICODE] is set to [ICODE]list_last[/ICODE] or [ICODE]list_vs[/ICODE], controls the maximum size of the list
+[TABLE]
+[TR]
+[TD][B][U]Accepts:[/U][/B] from [ICODE]1[/ICODE] to [ICODE]10[/ICODE][/TD]
+[/TR]
+[/TABLE]
+
+[/TD]
+[/TR]
+[TR]
+[TD][ICODE]hudtimer_splitscreen[/ICODE][/TD]
+[TD][ICODE]per_player[/ICODE][/TD]
+[TD]Appearance of the timer in splitscreen
+
+[TABLE]
+[TR]
+[TH]Possible values[/TH]
+[/TR]
+[/TABLE]
+[TABLE]
+[TR]
+[TD][CENTER][ICODE]vanilla[/ICODE][/CENTER][/TD]
+[/TR]
+[/TABLE]
+[TABLE]
+[TR]
+[TD][CENTER][ATTACH type="full" alt="vanilla (2p)"]177994[/ATTACH][/CENTER][/TD]
+
+[TD][CENTER][ATTACH type="full" alt="vanilla (4p)"]177995[/ATTACH][/CENTER][/TD]
+[/TR]
+[/TABLE]
+[TABLE]
+[TR]
+[TD][CENTER][ICODE]per_player[/ICODE][/CENTER][/TD]
+[/TR]
+[/TABLE]
+[TABLE]
+[TR]
+[TD][CENTER][ATTACH type="full" alt="per_player (2p) with lap time set to 'list_last'"]177992[/ATTACH][/CENTER][/TD]
+
+[TD][CENTER][ATTACH type="full" alt="per_player (4p) with lap time set to 'list_last'"]177993[/ATTACH][/CENTER][/TD]
+[/TR]
+[/TABLE]
+[TABLE]
+[TR]
+[TD][CENTER][ICODE]hybrid[/ICODE][/CENTER][/TD]
+[/TR]
+[/TABLE]
+[TABLE]
+[TR]
+[TD][CENTER][ATTACH type="full" alt="hybrid (2p) with lap time set to 'list_vs'"]177990[/ATTACH][/CENTER][/TD]
+
+[TD][CENTER][ATTACH type="full" alt="hybrid (4p) with lap time set to 'list_vs'"]177991[/ATTACH][/CENTER][/TD]
+[/TR]
+[/TABLE]
+[TABLE]
+[TR]
+[TD][CENTER][ICODE]off[/ICODE][/CENTER][/TD]
+[/TR]
+[/TABLE]
+
+[/TD]
+[/TR]
+[TR]
+[TD][ICODE]hudtimer_inposition[/ICODE][/TD]
+[TD][ICODE]on[/ICODE][/TD]
+[TD]Shows a countdown for how long [B]POSITION!![/B] lasts
+[TABLE]
+[TR]
+[TD][B][U]Accepts:[/U][/B] [ICODE]on[/ICODE] / [ICODE]off[/ICODE][/TD]
+[/TR]
+[/TABLE]
+
+[/TD]
+[/TR]
+[TR]
+[TD][ICODE]hudtimer_offsetx[/ICODE]
+[ICODE]hudtimer_offsety[/ICODE][/TD]
+[TD][ICODE]19[/ICODE]
+[ICODE]12[/ICODE][/TD]
+[TD]Position of the timer on screen, top-right anchored
+[TABLE]
+[TR]
+[TD][B][U]Accepts:[/U][/B] [I]any positive number[/I][/TD]
+[/TR]
+[/TABLE]
+
+[/TD]
+[/TR]
+[TR]
+[TD][ICODE]hudtimer_opacity[/ICODE][/TD]
+[TD][ICODE]10[/ICODE][/TD]
+[TD]How opaque the timer is
+[TABLE]
+[TR]
+[TD][B][U]Accepts:[/U][/B] from [ICODE]10[/ICODE] to [ICODE]1[/ICODE][/TD]
+[/TR]
+[/TABLE]
+
+[/TD]
+[/TR]
+[TR]
+[TD][ICODE]hudtimer_preset[/ICODE][/TD]
+[TD][ICODE]default[/ICODE][/TD]
+[TD]You can save multiple copies of the settings and swap them as you see fit (for example: different gametypes)
+Gets auto-loaded on start up!
+[TABLE]
+[TR]
+[TD][B][U]Accepts:[/U][/B] [I]any text[/I] (will be the name of the preset)[/TD]
+[/TR]
+[/TABLE]
+
+[/TD]
+[/TR]
+[TR]
+[TD][ICODE]hudtimer_preset_save[/ICODE]
+[ICODE]hudtimer_preset_load[/ICODE][/TD]
+[TD][I](command)[/I][/TD]
+[TD]Manually save/load a preset specified in [ICODE]hudtimer_preset[/ICODE]
+(you can also pass a preset name to these as a [I]parameter[/I])
+
+[/TD]
+[/TR]
+[TR]
+[TD][ICODE]hudtimer_preset_autosave[/ICODE][/TD]
+[TD][ICODE]off[/ICODE][/TD]
+[TD]Automatically save detected changes to your specified [ICODE]hudtimer_preset[/ICODE]
+[TABLE]
+[TR]
+[TD][B][U]Accepts:[/U][/B] [ICODE]on[/ICODE] / [ICODE]off[/ICODE][/TD]
+[/TR]
+[/TABLE]
+
+[/TD]
+[/TR]
+[TR]
+[TD][ICODE]hudtimer_debug[/ICODE][/TD]
+[TD][I](command)[/I][/TD]
+[TD]If you're looking to do mod compatibility, extensions or bug testing, this will try to be useful
+[I]Prints the instructions on how to use it in the console[/I]
+
+[/TD]
+[/TR]
+[/TABLE]
+
+Settings are saved in [ICODE=rich][COLOR=green]YourGameFolderHere[/COLOR]\luafiles\client[/ICODE] as [ICODE]hudtimer.cfg[/ICODE] and [ICODE=rich]hudtimer_[COLOR=green]PresetNameHere[/COLOR].cfg[/ICODE] for any presets respectively
+
+(If by chance you're modifying the [ICODE]K_STTIMW[/ICODE] image, check out [ICODE]bgcolor[/ICODE] inside [ICODE]hudtimer.cfg[/ICODE] and set it to a valid [URL='https://wiki.srb2.org/wiki/Palette']palette color[/URL])
+[/SPOILER]
+
+[HR][/HR]
+[SPOILER=Lua API]
+[QUOTE][SIZE=5][ICODE]hudtimer.addcondition(mode, name, func)[/ICODE][/SIZE][/QUOTE]
+You can control whether the timer is allowed to appear (blacklist/whitelist basically) and what areas of the screen to not overlap (move to closest side or make transparent)
+If you're making HUD add-ons or custom gametypes, this is for you
+
+[I]Documentantion is available in the [ICODE]io_mods.lua[/ICODE] file inside the add-on[/I]
+[CODE lang="lua" title="Example code"]if not hudtimer then return end
+
+hudtimer.addcondition("allow", "dynamite derby free play", function(t)
+    return bdd and gametype == GT_BDD and (bdd.numplayers <= 1 or mapheaderinfo[gamemap].typeoflevel == 0)
+end)
+
+hudtimer.addcondition("modify", "teams hud", function(t)
+    return (teamplay and t.splitscreen == 1 and not t.player.exiting) and {t.screenw-150, 0, t.screenw, 40}
+end)[/CODE]
+[/SPOILER]
+[SPOILER=Known issues]
+If anyone has the know-how to solve these, i'll be glad if you reach out!
+[LIST]
+[*]Overlaps every vanilla HUD element
+[I](Especially status messages and [B]POSITION!![/B] display. You can somewhat mitigate this by configuring the timer differently)[/I]
+[*]Sets your [ICODE]showviewpointtext[/ICODE] console variable to [ICODE]1[/ICODE]
+[I](To aid in 3p+ splitscreen, i couldn't think of better ways)[/I]
+[*]Timer sliding in/out sometimes doesn't match the rest of the HUD on unstable framerates
+[*]Shows lap times even while you're in free camera
+[*]Doesn't disappear during the "HERE COMES A NEW CHALLENGER!" screen
+[*]Miscellaneous weirdness when configuring offsets
+[I](It's math alright)[/I]
+[/LIST]
+[/SPOILER]
+
+[HR][/HR]
+[U]Credits:[/U]
+[LIST]
+[*]TehRealSalt's [URL='https://mb.srb2.org/addons/custom-hud-library.5278/']Custom HUD Library[/URL] (edited for Ring Racers)
+[*]JSON parser from Lat's [URL='https://mb.srb2.org/addons/srb2infinity-ver-2.5373/']SRB2 Infinity[/URL] (which itself is an [URL='https://github.com/rxi/json.lua']edit of rxi's[/URL])
+[*]Kart Krew for all the assets
+[/LIST]
