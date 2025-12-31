@@ -32,7 +32,7 @@ local function compare(a, b)
 	return true
 end
 
---------------------------------  veerus!!
+-------------------------------- veerus!!
 
 local function exists(path)
 	local file = io.openlocal(path, "r")
@@ -100,7 +100,7 @@ end
 
 -------------------------------- save the actual preset
 local function save_preset(player, arg)
-	local arg = arg or config.preset
+	arg = $ or config.preset
 	log("saving preset \""..arg.."\"...")
 	
 	autosave.preset = copy(preset)
@@ -112,7 +112,7 @@ end
 
 -------------------------------- load a preset
 local function load_preset(player, arg)
-	local arg = arg or config.preset
+	arg = $ or config.preset
 	if not exists("client/hudtimer_"..arg..".cfg") then return end
 	log("loading preset \""..arg.."\"...")
 	

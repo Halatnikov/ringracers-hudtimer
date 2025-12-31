@@ -537,7 +537,7 @@ local function debugger(v, t)
 			local text = string.format(...)
 			maxw = max($, v.stringWidth(text, flags, "thin"))
 			rect()
-			v.drawString(x, y, text, flags, "thin")
+			v.drawString(x, y, text, flags, "thin") -- maybe consider "small"
 		end
 		local function bool(var, arg) return var and "\131"..arg.."\128" or "\134"..arg.."\128" end
 		
@@ -605,7 +605,7 @@ local function debugger(v, t)
 end
 
 -------------------------------- scoreboard
-local function scoreboard(v, player, cam)
+local function scoreboard(v)
 	drawString(v, 160, 8, time_tostring(current), FONT.console, nil, "center")
 	
 	if haslaps and not (laptime == LAPTIMES.off) and splitscreen == 1 then
