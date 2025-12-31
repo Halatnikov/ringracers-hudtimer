@@ -153,9 +153,14 @@ incredibly niche unaccounted situations:
 - others spectating p1 in local splitscreen
 - hybrid 2p splitscreen in a sealed star (the progress bar is exactly in the middle, dummy)
 
-mid-round joining doesn't do slidein properly, even though i tried to prevent that, there's a chance hudclock gets netsynced
+mid-round joining doesn't do slidein properly, even though i tried to prevent that, there's a chance hudclock gets netsynced (it's the opposite actually, since slidetimer is tied to a player that's already long in game)
 timer disappears when spectating alone
 auto save timer doesn't tick when paused (put it in a hud hook)
+
+no drawfill transparency (and cliprect for them) support in gl
+
+what if i rework how offsets work so in actuality 19, 12 will be treated as 0, 0 and allows negative values
+would help with setting up splitscreen too
 
 maybe p3 in 3p should use same offsets as p1
 
@@ -497,16 +502,16 @@ local debug = {print = false, green = false, modifiers = false}
 local maxw, curscreen, pressedtime = 0, 1, 0
 local function debugger(v, t)
 	if debug.modifiers then
-		-- draw origin
-		local x, y, flags = t.x, t.y, TOPLEFT|V_SPLITSCREEN|V_40TRANS|255
-		v.drawFill(x, y-4, 1, 4, flags); v.drawFill(x, y+1, 1, 4, flags)
-		v.drawFill(x-4, y, 4, 1, flags); v.drawFill(x+1, y, 4, 1, flags)
-		v.drawFill(x, y, 1, 1, TOPLEFT|V_SPLITSCREEN|35) -- dot
-		
 		for i, rect in ipairs(t.modifiers) do
 			local x1, y1, x2, y2 = rect[1], rect[2], rect[3], rect[4]
 			v.drawFill(x1, y1, x2 - x1, y2 - y1, TOPLEFT|V_SPLITSCREEN|V_70TRANS|(i%2 == 1 and 34 or 133))
 		end
+		
+		-- draw origin
+		local x, y, flags = t.x, t.y, TOPLEFT|V_SPLITSCREEN|V_40TRANS|255
+		v.drawFill(x-4, y, 4, 1, flags); v.drawFill(x+1, y, 4, 1, flags)
+		v.drawFill(x, y-4, 1, 4, flags); v.drawFill(x, y+1, 1, 4, flags)
+		v.drawFill(x, y, 1, 1, TOPLEFT|V_SPLITSCREEN|35) -- dot
 	end
 	if debug.print then
 		-- cycle between screennums (sadly, p1 needs to be in-game)
