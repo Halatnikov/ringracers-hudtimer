@@ -18,7 +18,7 @@ customhud.SetupFont("STCFN", -1, 0, 8) -- monospace console font (for scoreboard
 customhud.SetupFont("PINGF", -1, 0, 5) -- ping font (for splitscreen)
 
 rawset(_G, "hudtimer", {})
-hudtimer._VERSION = {1,0}
+hudtimer._VERSION = {1,1}
 hudtimer._FILEVERSION = 1
 hudtimer.constants = {}
 hudtimer.config = {}
